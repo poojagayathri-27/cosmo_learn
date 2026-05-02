@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 230 50% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 50% 6%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 50% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 199 89% 60%;
+    --primary-foreground: 230 50% 4%;
+
+    --secondary: 230 30% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 30% 12%;
+    --muted-foreground: 215 20% 70%;
+
+    --accent: 199 89% 60%;
+    --accent-foreground: 230 50% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 199 50% 30%;
+    --input: 230 30% 12%;
+    --ring: 199 89% 60%;
+
+    --radius: 1rem;
+
+    /* Planet accent colors */
+    --planet-science: 18 90% 55%;
+    --planet-math: 199 89% 60%;
+    --planet-english: 280 80% 65%;
+    --planet-coding: 145 80% 55%;
+    --planet-knowledge: 45 95% 60%;
+
+    --glow-cyan: 199 89% 60%;
+    --gradient-title: linear-gradient(180deg, hsl(199 89% 80%), hsl(199 89% 50%));
+    --shadow-glow: 0 0 40px hsl(199 89% 60% / 0.5);
+  }
+
+  .dark { /* same dark by default */ }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { @apply h-full; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Exo 2', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Orbitron', sans-serif; letter-spacing: 0.18em; }
+  .font-body { font-family: 'Exo 2', sans-serif; }
+
+  .text-glow {
+    text-shadow: 0 0 12px hsl(var(--primary) / 0.7), 0 0 30px hsl(var(--primary) / 0.4);
+  }
+
+  .planet-glow {
+    filter: drop-shadow(0 0 30px hsl(var(--primary) / 0.35));
+  }
+
+  .ring-orbit {
+    border: 1px dashed hsl(var(--primary) / 0.18);
+    border-radius: 9999px;
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes float-mid {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-18px); }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.85; filter: brightness(1) drop-shadow(0 0 60px hsl(45 100% 60% / 0.8)); }
+    50% { opacity: 1; filter: brightness(1.15) drop-shadow(0 0 100px hsl(45 100% 60% / 1)); }
+  }
+  @keyframes scroll-bounce {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(8px); opacity: 0.4; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shooting-star {
+    0% { transform: translate3d(0, 0, 0) rotate(-45deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translate3d(-600px, 600px, 0) rotate(-45deg); opacity: 0; }
+  }
+
+  @keyframes wormhole-spin {
+    from { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+    to   { transform: translate(-50%, -50%) rotate(360deg) scale(1.05); }
+  }
+  @keyframes wormhole-zoom {
+    0%   { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(8); opacity: 1; }
+  }
+  @keyframes wormhole-flash {
+    0%, 80% { opacity: 0; }
+    90% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes wormhole-image {
+    0%   { transform: scale(0.35) rotate(0deg);   filter: brightness(0.7); opacity: 0; }
+    15%  { opacity: 1; }
+    100% { transform: scale(6) rotate(360deg);    filter: brightness(1.4); opacity: 1; }
+  }
+  @keyframes streak {
+    0%   { transform: translate(-50%, -50%) rotate(var(--a)) translateX(0) scaleX(0.2); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translate(-50%, -50%) rotate(var(--a)) translateX(120vmax) scaleX(1); opacity: 0; }
+  }
+  @keyframes badge-pop {
+    0%   { transform: scale(0.2) rotate(-30deg); opacity: 0; }
+    60%  { transform: scale(1.15) rotate(8deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  /* ====== Realistic wormhole fly-through ====== */
+  /* Tunnel ring flies from far (-2000px, small) past the camera (+600px, huge) */
+  @keyframes wh-ring {
+    0% {
+      transform: translateZ(-2200px) rotate(0deg) scale(0.2);
+      opacity: 0;
+    }
+    10% { opacity: 0.9; }
+    70% { opacity: 1; }
+    100% {
+      transform: translateZ(700px) rotate(var(--twist, 20deg)) scale(1.6);
+      opacity: 0;
+    }
+  }
+  /* Star particle: emerges from center, accelerates outward along its angle */
+  @keyframes wh-star {
+    0%   { transform: rotate(var(--a, 0deg)) translateX(0) scale(0.2); opacity: 0; }
+    15%  { opacity: 1; }
+    100% { transform: rotate(var(--a, 0deg)) translateX(120vmax) scale(1.4); opacity: 0; }
+  }
+  /* Radial streak: scales out along its rotated axis */
+  @keyframes wh-streak2 {
+    0%   { transform: rotate(var(--a, 0deg)) scaleX(0); opacity: 0; }
+    25%  { opacity: 1; }
+    100% { transform: rotate(var(--a, 0deg)) scaleX(1); opacity: 0; }
+  }
+  @keyframes wh-core {
+    0%   { transform: scale(0.1); opacity: 0; }
+    30%  { transform: scale(0.4); opacity: 0.7; }
+    75%  { transform: scale(2.2); opacity: 0.95; }
+    100% { transform: scale(30);  opacity: 1; }
+  }
+  @keyframes wh-flash {
+    0%, 82% { opacity: 0; }
+    92%     { opacity: 1; }
+    100%    { opacity: 0; }
+  }
+  @keyframes wh-shake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-4px, 3px); }
+    40% { transform: translate(5px, -2px); }
+    55% { transform: translate(-3px, -4px); }
+    70% { transform: translate(6px, 4px); }
+    85% { transform: translate(-5px, 2px); }
+  }
+
+  .animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+  .animate-float-mid { animation: float-mid 8s ease-in-out infinite; }
+  .animate-spin-slow { animation: spin-slow 80s linear infinite; }
+  .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+  .animate-scroll-bounce { animation: scroll-bounce 2s ease-in-out infinite; }
+  .animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
+  .animate-fade-in { animation: fade-in 0.3s ease-out both; }
+  .animate-shooting-star { animation: shooting-star 2.2s ease-in forwards; }
+  .animate-wormhole-spin { animation: wormhole-spin 1.6s linear infinite; }
+  .animate-wormhole-zoom { animation: wormhole-zoom 2.4s cubic-bezier(0.6,0,0.8,0.2) forwards; }
+  .animate-wormhole-flash { animation: wormhole-flash 2.4s ease-out forwards; }
+  .animate-wormhole-image { animation: wormhole-image 2.6s cubic-bezier(0.5, 0, 0.85, 0.2) forwards; }
+  .animate-badge-pop { animation: badge-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+  .animate-wh-ring    { animation-name: wh-ring; animation-duration: 2.4s; animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.35); animation-iteration-count: infinite; animation-fill-mode: both; }
+  .animate-wh-star    { animation-name: wh-star; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.3); animation-iteration-count: infinite; animation-fill-mode: both; }
+  .animate-wh-streak2 { animation-name: wh-streak2; animation-timing-function: cubic-bezier(0.6,0,0.85,0.2); animation-iteration-count: infinite; animation-fill-mode: both; }
+  .animate-wh-core   { animation: wh-core   3.8s cubic-bezier(0.7, 0, 0.9, 0.25)   forwards; }
+  .animate-wh-flash  { animation: wh-flash  3.8s ease-out forwards; }
+  .animate-wh-shake  { animation: wh-shake  0.4s ease-in-out infinite; }
+}
